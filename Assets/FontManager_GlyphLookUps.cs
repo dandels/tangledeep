@@ -184,7 +184,7 @@ public partial class FontManager
         string identifierName = "";
 
         // For joysticks, this tells us the unique identifier that lets us know if its a DualShock 3, 360 controller etc.
-        Guid controllerGUID;
+        Guid controllerGUID = Guid.Empty;
 
         // For joysticks, this tells us what specific button it is, like L2 or R2 on a Dualshock
         int elementIdentifierID = 0;
