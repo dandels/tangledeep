@@ -5,10 +5,13 @@ using System;
 using UnityEngine.Networking;
 using System.Xml;
 using System.Globalization;
+
+#if !DISABLE_EXTRAS
 #if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
 	using LapinerTools;
 	using LapinerTools.Steam;
 	using LapinerTools.uMyGUI;
+#endif
 #endif
 
 public enum ChallengeTypes { DAILY, WEEKLY, NONE, COUNT }
@@ -186,6 +189,7 @@ public class ChallengesAndLeaderboards : MonoBehaviour {
 
     public static void UploadScoreToLeaderboard(string leaderboardName, int score)
     {
+#if !DISABLE_EXTRAS
         if (PlatformVariables.LEADERBOARDS_ENABLED)
         {
                 LapinerTools.Steam.SteamLeaderboardsMain.Instance.ScoreUploadMethod = Steamworks.ELeaderboardUploadScoreMethod.k_ELeaderboardUploadScoreMethodKeepBest;
@@ -193,6 +197,7 @@ public class ChallengesAndLeaderboards : MonoBehaviour {
                 LapinerTools.Steam.SteamLeaderboardsMain.Instance.ScoreType = Steamworks.ELeaderboardDisplayType.k_ELeaderboardDisplayTypeNumeric;
                 LapinerTools.Steam.UI.SteamLeaderboardsUI.UploadScore(leaderboardName, score);
         }
+        #endif
     }
 
     IEnumerator RetrieveChallengesFromWeb()

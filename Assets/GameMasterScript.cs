@@ -14,12 +14,14 @@ using Rewired;
 using Rewired.UI.ControlMapper;
 using UnityEngine.Events;
 
+#if !DISABLE_EXTRAS
 #if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
 	using Steamworks;
 	using UnityEngine.Analytics;
 	using LapinerTools.Steam.Data;
 	using LapinerTools.uMyGUI;
 	using System.Security.Cryptography;
+#endif
 #endif
 
 using UnityEngine.UI;

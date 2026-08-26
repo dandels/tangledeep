@@ -3,11 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using Rewired;
 using Rewired.UI.ControlMapper;
-using LapinerTools.uMyGUI;
 using System;
 using UnityEngine.UI;
 using System.IO;
 using Random = System.Random;
+
+#if !DISABLE_EXTRAS
+using LapinerTools.uMyGUI;
+#endif
 
 public partial class TDInputHandler : MonoBehaviour {
 
@@ -195,11 +198,13 @@ public partial class TDInputHandler : MonoBehaviour {
             }
         }
 
+#if !DISABLE_EXTRAS
         if (PlatformVariables.ALLOW_STEAM_ACHIEVEMENTS && uMyGUI_PopupManager.Instance.IsPopupShown)
         {
             Cursor.visible = true;
             return;
         }
+#endif
 
         //Check for Confirm being pressed and if so, avoid some of the 
         //input munching code that was written to slow input repeats.

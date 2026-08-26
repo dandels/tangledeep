@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if UNITY_SWITCH
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.AccessControl;
@@ -641,3 +642,4 @@ public class Switch_DebugMenu : MonoBehaviour
         return "TGS! AllowSaveData==" + tgs_AllowSaveData;
     }
 }
+#endif

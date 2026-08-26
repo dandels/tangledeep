@@ -16,10 +16,12 @@ using TMPro;
 using System.Reflection;
 using System.Runtime;
 
+#if !DISABLE_EXTRAS
 #if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     using UnityEngine.Analytics;
     using LapinerTools.Steam.Data;
     using LapinerTools.uMyGUI;
+#endif
 #endif
 
 public partial class UIManagerScript

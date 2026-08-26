@@ -6,13 +6,18 @@ using Rewired.UI.ControlMapper;
 using UnityEngine.UI;
 using TMPro;
 using System;
-using LapinerTools.Steam.Data;
-using LapinerTools.uMyGUI;
+
 using Steamworks;
 
 using System.IO;
 using System.Runtime;
 using Random = UnityEngine.Random;
+
+#if !DISABLE_EXTRAS
+using LapinerTools.Steam.Data;
+using LapinerTools.uMyGUI;
+#endif
+
 
 public enum CreationStages { SELECTSLOT, SELECTMODE, NAMEINPUT, JOBSELECT, PERKSELECT, GAME_MODS, TITLESCREEN, COMMUNITY,
     CAMPAIGNSELECT, COUNT }
@@ -483,6 +488,7 @@ public partial class TitleScreenScript : MonoBehaviour
             Vector2 pos = new Vector2(0f, -50f);
             TitleScreenScript.CreateMainMenuDialog(size, pos);
         }
+#if !DISABLE_EXTRAS
 if (PlatformVariables.LEADERBOARDS_ENABLED)
 {
         if (dbr == DialogButtonResponse.WEEKLY_LEADERBOARD)
@@ -506,6 +512,7 @@ if (PlatformVariables.LEADERBOARDS_ENABLED)
             ((LapinerTools.Steam.UI.SteamLeaderboardsPopup)uMyGUI_PopupManager.Instance.ShowPopup("steam_leaderboard")).LeaderboardUI.DownloadScores(ChallengesAndLeaderboards.GetDailyChallengeLeaderboard(true));
         }
 }
+#endif
         if (dbr == DialogButtonResponse.EXIT)
         {
             Application.Quit();

@@ -6,7 +6,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Xml;
-using AssetBundles;
+// using AssetBundles;
 
 #if UNITY_SWITCH
 	using nn.fs;

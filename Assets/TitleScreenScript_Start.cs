@@ -7,10 +7,12 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 
+#if !DISABLE_EXTRAS
 #if !UNITY_SWITCH  && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     using LapinerTools.Steam.Data;
     using LapinerTools.uMyGUI;
     using Steamworks;
+#endif
 #endif
 
 using System.IO;

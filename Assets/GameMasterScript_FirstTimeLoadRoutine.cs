@@ -14,6 +14,7 @@ using Rewired;
 using Rewired.UI.ControlMapper;
 using UnityEngine.Events;
 
+#if !DISABLE_EXTRAS
 #if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     using Steamworks;
     using UnityEngine.Analytics;
@@ -22,6 +23,7 @@ using UnityEngine.Events;
     using System.Security.Cryptography;
 #elif UNITY_SWITCH
     using nn.oe;
+#endif
 #endif
 
 using UnityEngine.UI;

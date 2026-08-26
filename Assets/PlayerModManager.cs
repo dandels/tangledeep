@@ -6,9 +6,12 @@ using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine.UI;
+
+#if !DISABLE_EXTRAS
 using LapinerTools;
 using LapinerTools.Steam;
 using LapinerTools.uMyGUI;
+#endif
 using System.Xml;
 
 public enum PlayerModfileTypes { STATUSEFFECTS, MAGICMODS, MONSTERS, LOOTTABLES, ITEMS, SPAWNTABLES, SHOPS,
@@ -848,6 +851,7 @@ public class PlayerModManager : MonoBehaviour {
 
     public void ToggleModBrowser()
     {
+#if !DISABLE_EXTRAS
         if (uMyGUI_PopupManager.Instance.IsPopupShown)
         {
             uMyGUI_PopupManager.Instance.HidePopup("steam_ugc_browse");
@@ -862,10 +866,12 @@ public class PlayerModManager : MonoBehaviour {
         {
             UIManagerScript.PlayCursorSound("UITock");
         }
+        #endif
     }
 
     public void ToggleSteamWorkshopBrowser()
     {
+#if !DISABLE_EXTRAS
         if (!SteamManager.Initialized) return;
         modBrowser.gameObject.SetActive(false);
         if (uMyGUI_PopupManager.Instance.IsPopupShown)
@@ -879,10 +885,12 @@ public class PlayerModManager : MonoBehaviour {
             uMyGUI_PopupManager.Instance.ShowPopup("steam_ugc_browse");
             UIManagerScript.PlayCursorSound("Select");
         }
+        #endif
     }
 
     public void ToggleSteamWorkshopUploader()
     {
+#if !DISABLE_EXTRAS
         if (!SteamManager.Initialized) return;
         modBrowser.gameObject.SetActive(false);
         if (uMyGUI_PopupManager.Instance.IsPopupShown)
@@ -896,13 +904,16 @@ public class PlayerModManager : MonoBehaviour {
             uMyGUI_PopupManager.Instance.ShowPopup("steam_ugc_upload");
             UIManagerScript.PlayCursorSound("Select");
         }
+        #endif
     }
 
     public bool AnyModUIOpen()
     {
+#if !DISABLE_EXTRAS
         if (!PlatformVariables.ALLOW_PLAYER_MODS) return false;
         if (modBrowser.gameObject.activeSelf) return true;
         if (uMyGUI_PopupManager.Instance.IsPopupShown) return true;
+#endif
         return false;
     }
 

@@ -14,125 +14,32 @@ using System.Globalization;
 /// </summary>
 public static class PlatformVariables
 {
-#if UNITY_SWITCH || UNITY_PS4 || UNITY_XBOXONE || UNITY_ANDROID
-    public static bool ALLOW_PLAYER_MODS = false;
-#else
     public static bool ALLOW_PLAYER_MODS = true;
-#endif
-
-#if UNITY_SWITCH || UNITY_PS4 || UNITY_XBOXONE || UNITY_ANDROID
-    public static bool SHOW_TEXT_INPUT_BOXES = false;
-#else
     public static bool SHOW_TEXT_INPUT_BOXES = true;
-#endif
-
-#if UNITY_SWITCH || UNITY_PS4 || UNITY_XBOXONE || UNITY_ANDROID
-    public static bool CAN_USE_ABILITIES_REGARDLESS_OF_HOTBAR = true;
-#else
     public static bool CAN_USE_ABILITIES_REGARDLESS_OF_HOTBAR = false;
-#endif
-
-#if UNITY_SWITCH || UNITY_PS4 || UNITY_XBOXONE || UNITY_ANDROID
-    public static bool ALLOW_STEAM_ACHIEVEMENTS = false;
-#else
     public static bool ALLOW_STEAM_ACHIEVEMENTS = true;
-#endif
-
-#if UNITY_SWITCH || UNITY_PS4 || UNITY_XBOXONE || UNITY_ANDROID
-    public static bool OPTIMIZE_MONSTER_BEHAVIOR = true;
-#else
     public static bool OPTIMIZE_MONSTER_BEHAVIOR = false;
-#endif
-
-#if UNITY_SWITCH || UNITY_PS4 || UNITY_XBOXONE || UNITY_ANDROID
-    public static bool ALLOW_TITLE_SCREEN_LANGUAGE_SELECTION = false;
-#else
     public static bool ALLOW_TITLE_SCREEN_LANGUAGE_SELECTION = true;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool OPTIMIZED_GAME_LOG = false;
-#else
-    public static bool OPTIMIZED_GAME_LOG = true;
-#endif
 
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool OPTIMIZE_SPRITE_MATERIALS = false;
-#else
-    public static bool OPTIMIZE_SPRITE_MATERIALS = true;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool USE_INTROLOOP = true;
-#else
-    public static bool USE_INTROLOOP = false;
-#endif
 
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
-    public static bool ALLOW_WEB_CHALLENGES = true;
-#else
+    // TODO add project config for this?, set to false for now
     public static bool ALLOW_WEB_CHALLENGES = false;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool VERIFY_FILE_HASH_FOR_CHALLENGES = true;
-#else
-    public static bool VERIFY_FILE_HASH_FOR_CHALLENGES = false;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
-    public static bool SEND_UNITY_ANALYTICS = true;
-#else
     public static bool SEND_UNITY_ANALYTICS = false;
-#endif
-
-#if !UNITY_SWITCH //&& !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool LOAD_EVERYTHING_FROM_ASSET_BUNDLES = false;
-#else
-    public static bool LOAD_EVERYTHING_FROM_ASSET_BUNDLES = true;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool GAMEPAD_STYLE_OPTIONS_MENU = false;
-#else
-    public static bool GAMEPAD_STYLE_OPTIONS_MENU = true;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE //&& !UNITY_ANDROID
     public static bool USE_GAMEPAD_ONLY_HOTBAR_STYLE = false;
-#else
-    public static bool USE_GAMEPAD_ONLY_HOTBAR_STYLE = true;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool SHOW_SEARCHBARS = true;
-#else
-    public static bool SHOW_SEARCHBARS = false;
-#endif
-
-#if !UNITY_SWITCH
     public static bool FIXED_FRAMERATE = false;
-#else
-    public static bool FIXED_FRAMERATE = true;
-#endif
-
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool GAMEPAD_ONLY = false;
-#else
-    public static bool GAMEPAD_ONLY = true;
-#endif
 
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
-    public static bool LEADERBOARDS_ENABLED = true;
-#else
+    // Configurable? Avoid online features
     public static bool LEADERBOARDS_ENABLED = false;
-#endif
 
-#if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
     public static bool CHANGE_SKILLS_ONLY_IN_SAFE_AREAS = true;
-#else
-    public static bool CHANGE_SKILLS_ONLY_IN_SAFE_AREAS = false;
-#endif
 
     static void CreatePlatformOptionsFile()
     {
@@ -141,17 +48,19 @@ public static class PlatformVariables
 
         string separator = CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator;
 
+        // Hm, these are hardcoded
+        // Dandels' note: edited to disable online features
         string[] textForFile = { "show_text_input_boxes\tfalse",
             "use_abilities_off_hotbar\tfalse",
-            "allow_steam_achievements\ttrue",
+            "allow_steam_achievements\tfalse",
             "optimized_monster_behavior\tfalse",
             "titlescreen_language_selection\ttrue",
             "optimized_game_log\tfalse",
             "optimized_sprite_materials\tfalse",
             "use_introloop_music\ttrue",
             "enable_leaderboards\ttrue",
-            "allow_web_challenges\ttrue",
-            "send_unity_analytics\ttrue",
+            "allow_web_challenges\tfalse",
+            "send_unity_analytics\tfalse",
             "load_all_from_asset_bundles\tfalse",
             "gamepad_only\tfalse",
             "gamepad_style_options\tfalse",

@@ -14,12 +14,14 @@ using Rewired;
 using Rewired.UI.ControlMapper;
 using UnityEngine.Events;
 
+#if !DISABLE_EXTRAS
 #if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
 using UnityEngine.Analytics;
 	using Steamworks;	
 	using LapinerTools.Steam.Data;
 	using LapinerTools.uMyGUI;
 	using System.Security.Cryptography;
+#endif
 #endif
 
 using UnityEngine.UI;
@@ -342,6 +344,7 @@ public partial class GameMasterScript
 
                 int numHotbarSlotsUsed = GameMasterScript.heroPCActor.GetNumHotbarSlotsUsed();
 
+#if !DISABLE_EXTRAS
 #if !UNITY_SWITCH && !UNITY_PS4 && !UNITY_XBOXONE && !UNITY_ANDROID
                 if (PlatformVariables.SEND_UNITY_ANALYTICS)
 {
@@ -360,6 +363,7 @@ public partial class GameMasterScript
 
                 Analytics.CustomEvent("itemdreamwin", dreamVictoryInfo);
 }
+#endif
 #endif
             }
 

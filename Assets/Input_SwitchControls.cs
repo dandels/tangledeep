@@ -1,7 +1,10 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using Rewired;
+
+#if UNITY_SWITCH
 using Rewired.Platforms.Switch;
+#endif
 using UnityEngine;
 
 public partial class GameMasterScript
