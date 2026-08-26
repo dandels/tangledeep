@@ -13,8 +13,6 @@
 
 using UnityEngine.UI;
 
-using System.Linq;
-
 // V.M10.D31.2011.R1
 /************************************************************************
 * DebugConsole.cs
